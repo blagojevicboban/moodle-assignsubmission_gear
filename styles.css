@@ -1,0 +1,39 @@
+.assignsubmission_gear_container {
+    min-height: 24rem;
+    border: 1px solid #dee2e6;
+    border-radius: .25rem;
+    padding: .5rem;
+    background: #fff;
+}
+
+.assignsubmission_gear_stage {
+    height: 400px;
+    width: 100%;
+    border: 1px solid #ced4da;
+    border-radius: .25rem;
+    overflow: hidden;
+    background: #1a1a2e;
+}
+.assignsubmission_gear_hint {
+    margin: .5rem 0;
+    font-size: .875rem;
+    color: #495057;
+}
+.assignsubmission_gear_list {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    margin-top: .5rem;
+}
+.assignsubmission_gear_item {
+    border: 1px solid #dee2e6;
+    border-radius: .25rem;
+    padding: .5rem;
+    background: #f8f9fa;
+}
+.assignsubmission_gear_item_row {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    margin-bottom: .35rem;
+}
