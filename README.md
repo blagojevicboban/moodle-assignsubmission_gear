@@ -1,5 +1,7 @@
 # GEAR 3D Submission (Moodle Assignment Submission Plugin)
 
+**Website:** [GEAR on CodeLab Edu](https://codelabedu.com/3d-ar-vr-learning-moodle) · [playground](https://codelabedu.com/gear-models) · [free question packs](https://codelabedu.com/packs)
+
 **GEAR 3D** (`assignsubmission_gear`) lets students annotate 3D models with surface pins and explanations directly inside a Moodle **Assignment**, and lets teachers inspect the interactive 3D annotations in the Moodle Grader interface.
 
 ## Requirements
