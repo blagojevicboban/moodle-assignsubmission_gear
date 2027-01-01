@@ -25,9 +25,9 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'assignsubmission_gear';
-$plugin->version   = 2026121500;
+$plugin->version   = 2027010100;
 $plugin->requires  = 2024100700; // Moodle 4.5.
 $plugin->supported = [405, 503];
 $plugin->maturity  = MATURITY_ALPHA;
-$plugin->release   = '0.1.0';
+$plugin->release   = '0.1.1';
 $plugin->dependencies = ['mod_gear' => 2026121300, 'filter_gear' => 2026121300];

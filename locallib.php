@@ -166,15 +166,15 @@ class assign_submission_gear extends assign_submission_plugin {
             'static',
             'assignsubmission_gear_host',
             get_string('submissionlabel', 'assignsubmission_gear'),
-            html_writer::div('', 'assignsubmission_gear_container', ['id' => $hostid])
+            html_writer::div('', 'assignsubmission_gear_container', [
+                'id' => $hostid,
+                'data-settings' => json_encode([
+                    'model' => (string) ($this->get_config('model') ?: 'library:mechanical_gearbox.glb'),
+                    'clip' => (string) $this->get_config('clip'),
+                ]),
+            ])
         );
-        $args = [
-            $hostid,
-            self::FIELD,
-            (string) ($this->get_config('model') ?: 'library:mechanical_gearbox.glb'),
-            (string) $this->get_config('clip'),
-        ];
-        $PAGE->requires->js_call_amd('assignsubmission_gear/editor', 'initEditor', $args);
+        $PAGE->requires->js_call_amd('assignsubmission_gear/editor', 'initEditor', [$hostid, self::FIELD]);
         return true;
     }
 
@@ -233,12 +233,11 @@ class assign_submission_gear extends assign_submission_plugin {
             return '';
         }
         $hostid = 'assignsubmission_gear_view_' . (int) $submission->id;
-        $args = [
-            $hostid,
-            (string) $rec->payload,
-        ];
-        $PAGE->requires->js_call_amd('assignsubmission_gear/editor', 'initViewer', $args);
-        return html_writer::div('', 'assignsubmission_gear_container', ['id' => $hostid]);
+        $PAGE->requires->js_call_amd('assignsubmission_gear/editor', 'initViewer', [$hostid]);
+        return html_writer::div('', 'assignsubmission_gear_container', [
+                'id' => $hostid,
+                'data-payload' => (string) $rec->payload,
+            ]);
     }
 
     /**

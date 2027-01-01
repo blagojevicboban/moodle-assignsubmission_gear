@@ -155,15 +155,15 @@ const renderList = (listEl, points, viewer, str, editable, onSync) => {
  *
  * @param {string} hostId
  * @param {string} fieldName
- * @param {string} defaultSource
- * @param {string} defaultClip
  */
-export const initEditor = async(hostId, fieldName, defaultSource = 'library:mechanical_gearbox.glb', defaultClip = '') => {
+export const initEditor = async(hostId, fieldName) => {
     const host = document.getElementById(hostId);
     const input = document.querySelector(`input[name="${fieldName}"]`);
     if (!host || !input) {
         return;
     }
+    const {model: defaultSource = 'library:mechanical_gearbox.glb', clip: defaultClip = ''} =
+        JSON.parse(host.dataset.settings || '{}');
     const str = await loadUiStrings();
     const saved = parseSaved(input.value);
     const source = (saved && saved.source) || defaultSource;
@@ -218,12 +218,11 @@ export const initEditor = async(hostId, fieldName, defaultSource = 'library:mech
 /**
  * Mount the read-only GEAR 3D viewer for grading and review.
  *
- * @param {string} hostId
- * @param {string} payload
+ * @param {string} hostId element with data-payload
  */
-export const initViewer = async(hostId, payload) => {
+export const initViewer = async(hostId) => {
     const host = document.getElementById(hostId);
-    const saved = parseSaved(payload);
+    const saved = parseSaved(host?.dataset.payload);
     if (!host || !saved || !saved.source) {
         return;
     }
