@@ -21,7 +21,6 @@ use assign_submission_gear;
 use assignsubmission_gear\privacy\provider;
 use context_module;
 use core_privacy\local\metadata\collection;
-use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
  * Unit tests for the GEAR 3D assignment submission plugin.
@@ -29,9 +28,9 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @package    assignsubmission_gear
  * @copyright  2026 Boban Blagojević
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \assign_submission_gear
+ * @covers     \assignsubmission_gear\privacy\provider
  */
-#[CoversClass(\assign_submission_gear::class)]
-#[CoversClass(provider::class)]
 final class locallib_test extends \advanced_testcase {
     /**
      * Create an assignment with GEAR submission enabled and an enrolled student.
